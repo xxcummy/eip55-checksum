@@ -73,6 +73,16 @@ fn keccak_empty_input_vector() {
     );
 }
 
+#[test]
+fn rejects_short_address() {
+    assert!(checksum_address("0x1234").is_err());
+}
+
+#[test]
+fn rejects_non_hex_character() {
+    assert!(checksum_address("0xfb6916095ca1df60bb79ce92ce3ea74c37c5d35z").is_err());
+}
+
 fn to_hex(bytes: &[u8]) -> String {
     let mut output = String::with_capacity(bytes.len() * 2);
     for byte in bytes {
